@@ -1,61 +1,85 @@
 <!doctype html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10243a">
-<title>AUTO WIRING PRO</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243a">
+  <title>AUTO WIRING PRO</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <div class="brand">⚡ AUTO WIRING PRO</div>
-  <div class="sub">Trợ lý tra cứu điện ô tô – Tiếng Việt</div>
-</header>
-<main>
-  <section class="hero">
-    <h1>Tra cứu sơ đồ điện ô tô</h1>
-    <p>Tìm tài liệu theo xe, đời xe và hệ thống cần sửa chữa.</p>
-  </section>
-  <section class="panel">
-    <h2>Thông tin xe</h2>
-    <div class="fields">
-      <label>Hãng xe<input id="make" placeholder="Ví dụ: Toyota"></label>
-      <label>Dòng xe<input id="model" placeholder="Ví dụ: Hilux"></label>
-      <label>Năm sản xuất<input id="year" inputmode="numeric" placeholder="Ví dụ: 2012"></label>
-      <label>Động cơ<input id="engine" placeholder="Ví dụ: 1KD-FTV"></label>
-      <label class="wide">Hệ thống cần tra cứu
-        <select id="system">
-          <option value="">Tất cả hệ thống</option>
-          <option>ECU động cơ</option><option>Hệ thống khởi động</option>
-          <option>Hệ thống sạc</option><option>Điều hòa</option>
-          <option>ABS</option><option túi khí>SRS – túi khí</option>
-          <option>Hộp số tự động</option><option>Thân xe / BCM</option>
-          <option>CAN / mạng truyền thông</option><option>Đèn chiếu sáng</option>
-        </select>
+  <header class="top">
+    <div class="brand">AUTO WIRING <span>PRO</span></div>
+    <div class="tagline">Tra cứu điện ô tô & hỗ trợ chẩn đoán</div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <h1>Chọn xe cần tra cứu</h1>
+      <p class="muted">Chọn thông tin xe để mở danh sách hệ thống điện.</p>
+      <div class="fields">
+        <label>Hãng xe
+          <select id="make">
+            <option value="Toyota">Toyota</option>
+            <option value="Ford">Ford</option>
+            <option value="Hyundai">Hyundai</option>
+            <option value="Kia">Kia</option>
+            <option value="Mazda">Mazda</option>
+            <option value="Isuzu">Isuzu</option>
+            <option value="Chevrolet">Chevrolet</option>
+            <option value="Honda">Honda</option>
+            <option value="Mitsubishi">Mitsubishi</option>
+          </select>
+        </label>
+        <label>Dòng xe
+          <input id="model" value="Hilux" placeholder="Ví dụ: Hilux">
+        </label>
+        <label>Năm sản xuất
+          <input id="year" inputmode="numeric" value="2012" placeholder="Ví dụ: 2012">
+        </label>
+        <label>Động cơ
+          <input id="engine" value="1KD-FTV" placeholder="Ví dụ: 1KD-FTV">
+        </label>
+      </div>
+      <button id="showSystems" class="primary">Hiện hệ thống điện</button>
+    </section>
+
+    <section id="systemsPanel" class="panel hidden">
+      <div class="section-head">
+        <div>
+          <h2 id="vehicleTitle">Hệ thống điện</h2>
+          <p class="muted">Chọn một hệ thống để xem nội dung tra cứu.</p>
+        </div>
+        <span class="chip">Danh mục</span>
+      </div>
+      <div id="systems" class="systems"></div>
+    </section>
+
+    <section id="detailPanel" class="panel hidden">
+      <button id="back" class="back">← Quay lại danh sách hệ thống</button>
+      <h2 id="systemTitle"></h2>
+      <div class="detail-grid">
+        <article><b>Sơ đồ mạch điện</b><p>Vị trí tài liệu sơ đồ và đường dây.</p></article>
+        <article><b>Chân giắc / ECU</b><p>Chức năng chân, nguồn, mass, CAN và tín hiệu.</p></article>
+        <article><b>Màu dây</b><p>Màu dây và điểm nối theo tài liệu xác thực.</p></article>
+        <article><b>Kiểm tra / chẩn đoán</b><p>Điểm đo, điều kiện đo và hướng kiểm tra.</p></article>
+        <article><b>Mã lỗi DTC</b><p>Tra cứu mã lỗi liên quan hệ thống.</p></article>
+        <article><b>Tài liệu của tôi</b><p>Mở tài liệu PDF hoặc ảnh do bạn thêm vào thư viện.</p></article>
+      </div>
+      <div class="notice"><b>Lưu ý:</b> Đây là khung chức năng. Dữ liệu sơ đồ OEM, chân giắc và màu dây chưa được nạp. Ứng dụng sẽ chỉ hiển thị thông tin kỹ thuật khi có tài liệu đáng tin cậy; không tự suy đoán chân ECU hoặc màu dây.</div>
+    </section>
+
+    <section class="panel library">
+      <h2>Thư viện tài liệu của tôi</h2>
+      <p class="muted">Lưu tài liệu PDF hoặc hình ảnh để tra cứu trên thiết bị này.</p>
+      <label class="file-label">Chọn tài liệu
+        <input id="docs" type="file" accept=".pdf,image/*" multiple>
       </label>
-      <label class="wide">Từ khóa / mã lỗi<input id="keyword" placeholder="Ví dụ: P0340, chân nguồn, cảm biến trục cam"></label>
-    </div>
-    <button id="searchBtn">Tìm trong thư viện của tôi</button>
-    <p class="hint">Kết quả chỉ gồm tài liệu bạn đã thêm vào ứng dụng.</p>
-  </section>
-  <section class="panel">
-    <div class="sectionhead"><h2>Thư viện tài liệu</h2><span id="count">0 tài liệu</span></div>
-    <label class="upload">＋ Thêm PDF hoặc ảnh từ điện thoại
-      <input id="fileInput" type="file" accept=".pdf,image/*" multiple>
-    </label>
-    <div id="results" class="results"><p class="empty">Chưa có tài liệu. Hãy thêm PDF hoặc ảnh sơ đồ điện của bạn.</p></div>
-  </section>
-  <section class="panel ai">
-    <h2>🤖 Trợ lý AI chẩn đoán</h2>
-    <p>Phần AI sẽ được kết nối ở bước tiếp theo. Hiện tại chưa có kết quả chẩn đoán tự động.</p>
-    <textarea id="question" placeholder="Ví dụ: Hilux 2012 báo lỗi P0340, tôi cần kiểm tra những gì?"></textarea>
-    <button class="secondary" id="prepareBtn">Chuẩn bị câu hỏi chẩn đoán</button>
-    <p id="aiNote" class="hint">AI chưa được kết nối. Không dùng nội dung mẫu này để kết luận sửa chữa.</p>
-  </section>
-</main>
-<footer>Phiên bản thử nghiệm • Dữ liệu do người dùng cung cấp</footer>
-<script src="app.js"></script>
+      <div id="docList" class="doc-list">Chưa có tài liệu nào được thêm.</div>
+    </section>
+  </main>
+  <footer> AUTO WIRING PRO · Phiên bản thử nghiệm</footer>
+  <script src="app.js"></script>
 </body>
 </html>

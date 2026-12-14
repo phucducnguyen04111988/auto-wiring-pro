@@ -1,13 +1,49 @@
-const DB_NAME='autoWiringProDB', STORE='documents';
-let db;
-const $=id=>document.getElementById(id);
-function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error)})}
-function allDocs(){return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
-function saveDoc(doc){return new Promise((resolve,reject)=>{const r=db.transaction(STORE,'readwrite').objectStore(STORE).add(doc);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
-function matches(d,q){return Object.entries(q).every(([k,v])=>!v||String(d[k]||'').toLowerCase().includes(v.toLowerCase()))}
-function query(){return {make:$('make').value.trim(),model:$('model').value.trim(),year:$('year').value.trim(),engine:$('engine').value.trim(),system:$('system').value,keyword:$('keyword').value.trim()}}
-function render(items){$('count').textContent=items.length+' tài liệu';const root=$('results');root.innerHTML='';if(!items.length){root.innerHTML='<p class="empty">Không tìm thấy tài liệu phù hợp trong thư viện của bạn.</p>';return}items.forEach(d=>{const el=document.createElement('div');el.className='item';const title=document.createElement('strong');title.textContent=d.name;const meta=document.createElement('small');meta.textContent=[d.make,d.model,d.year,d.engine,d.system,d.keyword].filter(Boolean).join(' • ');const link=document.createElement('a');link.href=URL.createObjectURL(d.file);link.target='_blank';link.rel='noopener';link.textContent='Mở tài liệu';el.append(title,meta,link);root.append(el)})}
-$('fileInput').addEventListener('change',async e=>{for(const file of e.target.files){const make=$('make').value.trim(),model=$('model').value.trim(),year=$('year').value.trim(),engine=$('engine').value.trim(),system=$('system').value,keyword=$('keyword').value.trim();await saveDoc({name:file.name,file,make,model,year,engine,system,keyword,added:new Date().toISOString()})}e.target.value='';render(await allDocs())});
-$('searchBtn').addEventListener('click',async()=>render((await allDocs()).filter(d=>matches(d,query()))));
-$('prepareBtn').addEventListener('click',()=>{$('aiNote').textContent='Câu hỏi đã được nhập. Bước kết nối AI sẽ được xây sau; hiện ứng dụng chưa gửi câu hỏi đi đâu cả.';});
-(async()=>{try{await openDB();render(await allDocs())}catch(e){$('results').textContent='Trình duyệt không hỗ trợ lưu thư viện trên thiết bị.'}})();
+const systems = [
+  "ECU động cơ / ECM","ABS / ESP","Túi khí SRS","Hộp số tự động",
+  "Điều hòa A/C","BCM / thân xe","Khởi động","Hệ thống sạc",
+  "Đèn chiếu sáng","Cửa kính / khóa cửa","Quạt làm mát","Hệ thống nhiên liệu"
+];
+const $ = id => document.getElementById(id);
+$("showSystems").addEventListener("click", () => {
+  const make = $("make").value.trim();
+  const model = $("model").value.trim();
+  const year = $("year").value.trim();
+  const engine = $("engine").value.trim();
+  if (!model || !year) { alert("Mày nhập dòng xe và năm sản xuất trước nhé."); return; }
+  $("vehicleTitle").textContent = `${make} ${model} ${year}${engine ? " · " + engine : ""}`;
+  $("systems").innerHTML = "";
+  systems.forEach(name => {
+    const btn = document.createElement("button");
+    btn.className = "system";
+    btn.textContent = "⚡ " + name;
+    btn.addEventListener("click", () => {
+      $("systemTitle").textContent = name;
+      $("systemsPanel").classList.add("hidden");
+      $("detailPanel").classList.remove("hidden");
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+    $("systems").appendChild(btn);
+  });
+  $("detailPanel").classList.add("hidden");
+  $("systemsPanel").classList.remove("hidden");
+  $("systemsPanel").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("back").addEventListener("click", () => {
+  $("detailPanel").classList.add("hidden");
+  $("systemsPanel").classList.remove("hidden");
+});
+$("docs").addEventListener("change", event => {
+  const files = [...event.target.files];
+  const list = $("docList");
+  if (!files.length) return;
+  list.textContent = "";
+  files.forEach(file => {
+    const item = document.createElement("div");
+    item.className = "doc";
+    item.textContent = `${file.name} · ${(file.size/1024/1024).toFixed(2)} MB`;
+    list.appendChild(item);
+  });
+  const note = document.createElement("p");
+  note.textContent = "Danh sách trên chỉ hiển thị các tệp vừa chọn; tính năng lưu lâu dài sẽ được bổ sung ở bản tiếp theo.";
+  list.appendChild(note);
+});
