@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<title>AUTO WIRING PRO</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">⚡ AUTO WIRING PRO</div>
+  <div class="sub">Trợ lý tra cứu điện ô tô – Tiếng Việt</div>
+</header>
+<main>
+  <section class="hero">
+    <h1>Tra cứu sơ đồ điện ô tô</h1>
+    <p>Tìm tài liệu theo xe, đời xe và hệ thống cần sửa chữa.</p>
+  </section>
+  <section class="panel">
+    <h2>Thông tin xe</h2>
+    <div class="fields">
+      <label>Hãng xe<input id="make" placeholder="Ví dụ: Toyota"></label>
+      <label>Dòng xe<input id="model" placeholder="Ví dụ: Hilux"></label>
+      <label>Năm sản xuất<input id="year" inputmode="numeric" placeholder="Ví dụ: 2012"></label>
+      <label>Động cơ<input id="engine" placeholder="Ví dụ: 1KD-FTV"></label>
+      <label class="wide">Hệ thống cần tra cứu
+        <select id="system">
+          <option value="">Tất cả hệ thống</option>
+          <option>ECU động cơ</option><option>Hệ thống khởi động</option>
+          <option>Hệ thống sạc</option><option>Điều hòa</option>
+          <option>ABS</option><option túi khí>SRS – túi khí</option>
+          <option>Hộp số tự động</option><option>Thân xe / BCM</option>
+          <option>CAN / mạng truyền thông</option><option>Đèn chiếu sáng</option>
+        </select>
+      </label>
+      <label class="wide">Từ khóa / mã lỗi<input id="keyword" placeholder="Ví dụ: P0340, chân nguồn, cảm biến trục cam"></label>
+    </div>
+    <button id="searchBtn">Tìm trong thư viện của tôi</button>
+    <p class="hint">Kết quả chỉ gồm tài liệu bạn đã thêm vào ứng dụng.</p>
+  </section>
+  <section class="panel">
+    <div class="sectionhead"><h2>Thư viện tài liệu</h2><span id="count">0 tài liệu</span></div>
+    <label class="upload">＋ Thêm PDF hoặc ảnh từ điện thoại
+      <input id="fileInput" type="file" accept=".pdf,image/*" multiple>
+    </label>
+    <div id="results" class="results"><p class="empty">Chưa có tài liệu. Hãy thêm PDF hoặc ảnh sơ đồ điện của bạn.</p></div>
+  </section>
+  <section class="panel ai">
+    <h2>🤖 Trợ lý AI chẩn đoán</h2>
+    <p>Phần AI sẽ được kết nối ở bước tiếp theo. Hiện tại chưa có kết quả chẩn đoán tự động.</p>
+    <textarea id="question" placeholder="Ví dụ: Hilux 2012 báo lỗi P0340, tôi cần kiểm tra những gì?"></textarea>
+    <button class="secondary" id="prepareBtn">Chuẩn bị câu hỏi chẩn đoán</button>
+    <p id="aiNote" class="hint">AI chưa được kết nối. Không dùng nội dung mẫu này để kết luận sửa chữa.</p>
+  </section>
+</main>
+<footer>Phiên bản thử nghiệm • Dữ liệu do người dùng cung cấp</footer>
+<script src="app.js"></script>
+</body>
+</html>
