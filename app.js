@@ -5,24 +5,25 @@ const makes = [...new Set(DB.vehicles.map(v=>v.make))];
 makes.forEach(m=>{const o=document.createElement("option");o.value=m;o.textContent=m;$("make").appendChild(o);});
 $("systemPills").innerHTML = systems.map(s=>`<span class="pill">${s}</span>`).join("");
 let lastResults=[];
-function matches(v,q){const hay=[v.make,v.model,v.year,v.engine,v.market,v.status].join(" ").toLowerCase();return !q || hay.includes(q.toLowerCase());}
+function matches(v,q){const hay=[v.make,v.model,v.year,v.engine,v.chassis,v.transmission,v.drivetrain,v.market,v.status].join(" ").toLowerCase();return !q || hay.includes(q.toLowerCase());}
 function search(){
  const make=$("make").value.trim(), model=$("model").value.trim(), year=$("year").value.trim(), engine=$("engine").value.trim(), q=$("keyword").value.trim();
  lastResults=DB.vehicles.filter(v=>(!make||v.make.toLowerCase()===make.toLowerCase())&&(!model||v.model.toLowerCase().includes(model.toLowerCase()))&&(!year||v.year.includes(year))&&(!engine||v.engine.toLowerCase().includes(engine.toLowerCase()))&&matches(v,q));
  const box=$("results");box.innerHTML="";
  $("count").textContent=lastResults.length+" cấu hình";
  if(!lastResults.length){box.textContent="Chưa có cấu hình phù hợp trong dữ liệu hiện có. Có thể bổ sung xe mới ở bản tiếp theo."; }
- lastResults.forEach((v,i)=>{
+ lastResults.forEach(v=>{
    const el=document.createElement("div");el.className="result";
    const h=document.createElement("h3");h.textContent=`${v.make} ${v.model} ${v.year} · ${v.engine}`;
-   const p=document.createElement("p");p.textContent=`${v.market} — ${v.status}`;
+   const p=document.createElement("p");p.textContent=`Khung: ${v.chassis||"chưa rõ"} · ${v.transmission||"chưa rõ"} · ${v.drivetrain||"chưa rõ"}`;
+   const p2=document.createElement("p");p2.textContent=`${v.market} — ${v.status}`;
    const b=document.createElement("button");b.textContent="Mở danh sách hệ thống";b.addEventListener("click",()=>openVehicle(v));
-   el.append(h,p,b);box.appendChild(el);
+   el.append(h,p,p2,b);box.appendChild(el);
  });
  $("detailPanel").classList.add("hidden");$("resultsPanel").classList.remove("hidden");
 }
 function openVehicle(v){
- $("detailTitle").textContent=`${v.make} ${v.model} ${v.year} · ${v.engine}`;
+ $("detailTitle").textContent=`${v.make} ${v.model} ${v.year} · ${v.engine} · ${v.chassis} · ${v.transmission} · ${v.drivetrain}`;
  const box=$("detailPanel");
  const grid=box.querySelector(".detail-grid");grid.innerHTML="";
  systems.forEach(s=>{
