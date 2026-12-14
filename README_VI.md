@@ -1,15 +1,18 @@
-# AUTO WIRING PRO - phiên bản 2
+# AUTO WIRING PRO V3
 
-Bản thử nghiệm giao diện chọn xe -> chọn hệ thống -> mở nhóm chức năng tra cứu.
+Bản V3 bổ sung khung cơ sở dữ liệu xe có thể tìm kiếm, danh mục hệ thống và thư viện tài liệu lưu bằng IndexedDB trên trình duyệt.
 
-## Cài đặt
-Đưa 4 tệp trong thư mục `app` lên thư mục gốc của repository GitHub Pages, ghi đè các tệp cũ:
+## Cập nhật GitHub Pages
+Thay thế 5 tệp ở thư mục gốc repository bằng các tệp cùng tên trong ZIP:
 - index.html
 - style.css
 - app.js
+- data.js (tệp mới)
 - manifest.webmanifest
 
-Chọn GitHub Pages: Deploy from a branch / main / /(root).
+Sau khi tải lên, bấm Commit changes. GitHub Pages tự triển khai lại.
 
-## Lưu ý dữ liệu
-Bản này mới có giao diện và danh mục hệ thống mẫu. Chưa có dữ liệu sơ đồ OEM, chân ECU, màu dây hoặc máy chủ AI. Không dùng nội dung mẫu để đấu dây thực tế.
+## Phạm vi dữ liệu
+Hiện có một cấu hình nhận diện mẫu: Toyota Hilux 2012, 1KD-FTV. Đây chỉ là bản ghi danh mục để thử tìm kiếm, chưa xác minh thị trường/phiên bản. Chưa có sơ đồ OEM, pinout ECU, màu dây, thông số đo hoặc dữ liệu DTC. Không dùng để đấu dây hoặc sửa chữa thực tế.
+
+Để thêm sơ đồ thực tế cần tài liệu sửa chữa hợp pháp, đúng mã xe/động cơ/thị trường và xác minh trước khi đưa vào dữ liệu.
